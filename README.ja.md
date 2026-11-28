@@ -6,12 +6,12 @@
 
 ログ、メトリクス、トレース、イベントを **Source → Pipeline → Destinations** で処理し、観測・分析システムへ転送します。
 
-**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-5-16)**
+**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-5-17)**
 
-## 0.5.16 の更新
+## 0.5.17 の更新
 
-- データベースの初回スナップショットは挿入が確認されたキーを使って復旧します。MySQL CDC の GTID カーソルは処理済みトランザクションに揃います。Prometheus は設定したスクレイプ期限を守り、ファイル記述子の不足後に WAL の回収を再開できます。
-- アップグレード前に未完了の CDC スナップショットを確認し、各ノードをバックアップしてください。OrbStack の 48 通りのプロトコル組み合わせを検証しました。単一 Worker は 2 回の強制再起動後、期待した 9,400 件をすべて配信しました。
+- Linux amd64 と arm64 のパッケージに、初期設定、配信の再試行、バックプレッシャー、Pipeline の復旧を説明する 5 言語の最新ヘルプを収録しました。
+- アップグレード前に未完了の CDC スナップショットを照合し、各ノードをバックアップしてから Manager とすべての Worker をまとめて更新してください。
 
 ## ソースから配信まで、ひとつの経路
 

@@ -1,6 +1,6 @@
 # Using Pipeline
 
-[FlowPorts 0.5.16](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.5.17](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
 
 FlowPort uses GuanceCloud Platypus's Go executor, not Vector VRL. Source, canvas and shortcuts views edit the same per-category script; .ppl import/export is supported. Failed editor resources can be retried without discarding the draft. The work area stays at least 600px high; total editor height is at least 720px and grows to 80% of tall viewports. Panels scroll independently.
 

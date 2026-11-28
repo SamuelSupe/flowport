@@ -6,12 +6,12 @@
 
 把日志、指标、链路与事件接入 **Source → Pipeline → Destinations**，在来源与观测、分析系统之间完成处理和转发。
 
-**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-5-16)**
+**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-5-17)**
 
-## 0.5.16 更新
+## 0.5.17 更新
 
-- 数据库初始快照按确认新增的主键恢复。MySQL CDC 让 GTID 游标与已处理事务对齐。Prometheus 遵守配置的完整抓取期限，文件描述符不足后可继续回收 WAL。
-- 升级前核对未完成的 CDC 快照并备份各节点。OrbStack 的 48 个来源与目标协议组合通过。单 Worker 两次强杀重启后交付全部 9,400 条预期输出。
+- Linux amd64 和 arm64 安装包内嵌更新后的五语言帮助，覆盖初始化、投递重试、背压和 Pipeline 恢复。
+- 升级前核对未完成的 CDC 初始快照并备份各节点，再协调升级 Manager 和全部 Worker。
 
 ## 从来源到送达，一条完整路径
 

@@ -1,6 +1,6 @@
 # Pipeline の使用
 
-[FlowPorts 0.5.16](../../README.ja.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ja/docs/)
+[FlowPorts 0.5.17](../../README.ja.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ja/docs/)
 
 GuanceCloud Platypus の Go 実行器を使い、Vector VRL ではありません。ソース、キャンバス、ショートカットは同じ種類別スクリプトを編集し、.ppl を入出力します。読み込み失敗は下書きを保持して再試行できます。作業領域は 600px 以上、全高は 720px 以上で高い画面では表示高の 80% に拡張し、各パネルが独立スクロールします。
 

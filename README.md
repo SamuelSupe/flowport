@@ -6,12 +6,12 @@
 
 Collect, process and route logs, metrics, traces and events through **Source → Pipeline → Destinations**.
 
-**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-5-16)**
+**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-5-17)**
 
-## New in 0.5.16
+## New in 0.5.17
 
-- Database snapshot recovery tracks confirmed inserted keys. MySQL CDC keeps GTID checkpoints aligned with completed transactions. Prometheus respects the full configured scrape deadline, and WAL reclamation resumes after a file descriptor shortage.
-- Before upgrading, reconcile unfinished CDC snapshots and back up each node. In OrbStack, 48 source-to-destination protocol combinations passed. A single Worker delivered all 9,400 expected outputs after two forced restarts.
+- The Linux amd64 and arm64 packages bundle refreshed help in five languages, including setup, delivery retries, backpressure and Pipeline recovery.
+- Before upgrading, reconcile unfinished CDC snapshots and back up each node. Upgrade the Manager and all Workers together.
 
 ## One path, from source to delivery
 
