@@ -1,6 +1,6 @@
 # Using Pipeline
 
-[FlowPorts 0.5.3](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.5.16](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
 
 FlowPort uses GuanceCloud Platypus's Go executor, not Vector VRL. Source, canvas and shortcuts views edit the same per-category script; .ppl import/export is supported. Failed editor resources can be retried without discarding the draft. The work area stays at least 600px high; total editor height is at least 720px and grows to 80% of tall viewports. Panels scroll independently.
 
@@ -47,23 +47,23 @@ Intake acknowledgment confirms durable acceptance on the local Worker. Each dest
 
 Retry preserves the processed body, destination ID and delivery identity. Republish the same destination ID to use its newly published connection settings on the next attempt, without rerunning Pipeline or new routing. If the new publication removes that target, its queued branch retains its original connection. Counters remain attributed to the original input version. Editing a draft or saving a Destination alone does not update backlog.
 
-processing_failed_batches counts input failures; sending_failed_batches keeps its compatibility name but counts failed send attempts including retries. Send failure rate is failed attempts divided by failed attempts plus sent_batches. overflow_dropped_batches and overflow_dropped_bytes separately count FIFO evictions of inputs or output branches; discarded_bytes includes processing failure and FIFO eviction, never a retained send failure. Acceptance, eviction, counters and ordered receipts share a durable transaction; write failure preserves old payloads and does not acknowledge new data. A retry does not complete its receipt. In-flight requests cannot be recalled: an evicted branch may still reach the destination, but cannot reappear in the queue. Timeout and crash duplicates remain possible.
+Time or capacity pressure can delay processing. Pipeline timeouts and per-scope state limits retain the input for retry.
 
-## 0.1.21
+## Sample and routing preview
 
 Previews the current draft and saved destination signal filters for up to 100 output points. Does not connect or verify write permissions. Unmatched points use defaults; signal filtering does not fall through to another rule.
 
 
 ## Lookup
 
-Lookup uses local immutable data with batch-pinned versions. Unavailable resources retain queued input. See [Lookup](lookup.md). Current control protocol v8 and checkpoint format 3 require coordinated upgrades and a full pre-upgrade backup for downgrade.
+Lookup uses local immutable data with batch-pinned versions. Unavailable resources retain queued input. See [Lookup](lookup.md). Current control protocol v9 and checkpoint format 3 require coordinated upgrades and a full pre-upgrade backup for downgrade.
 
 
 ## Cache and windows
 
 Open **Cache and windows** in Pipeline, select an example, insert it and adapt the field names before running a sample. `cache_get`, `cache_set`, `point_window`, `window_hit`, `agg_create` and `agg_metric` can be combined with `lookup()`, conditions and routing.
 
-Bounded memory is shared across batches only within **Worker × flow publication × input category**. Restarting or moving Workers clears it. There is no global deduplication, cross-Worker aggregation or exactly-once guarantee. Publishing starts new state; the old publication drains accepted inputs before flushing its final partial aggregate. Stopping does the same. After one hour without successfully processed input, a scope flushes remaining aggregates and is reclaimed; unmatched context is discarded. Deleting a flow clears its memory.
+Bounded memory is shared across batches only within **Worker × flow publication × input category**. Context and aggregation windows recover from the local Worker WAL. Short-term deduplication caches start empty after restart, and state does not transfer to another Worker. There is no global deduplication, cross-Worker aggregation or exactly-once guarantee. Publishing starts new state; the old publication drains accepted inputs before flushing its final partial aggregate. Stopping does the same. After one hour without successfully processed input, a scope flushes remaining aggregates and is reclaimed; unmatched context is discarded. Deleting a flow clears its memory.
 
 Each preview starts with fresh isolated state and flushes partial aggregates at the end (`stateful_preview=true`). It never accesses live state. Use a published flow and a real destination to verify timing, cross-batch state and restart behavior.
 
@@ -110,15 +110,15 @@ The preview flushes one metric: measurement `requests`, Tag `service=api`, field
 | Triggers | 1 second–1 hour; 1–1,000,000 records; bucket name ≤256 bytes |
 | Fixed Tags | 32 entries; key ≤256 bytes, value ≤4 KiB |
 
-Budgets conservatively account for strings, buffered Points and index overhead; they are not RSS limits. Transient memory also includes candidate state for up to eight parallel batches, decoded input and output. Invalid arguments, missing group keys, wrong types or capacity limits fail explicitly and follow the normal Pipeline policy of releasing failed input.
+Budgets conservatively account for strings, buffered Points and index overhead; they are not RSS limits. Transient memory also includes candidate state for up to eight parallel batches, decoded input and output. Invalid arguments, missing group keys and wrong types can release failed input. Scope or shared-state limits retain the original input for retry.
 
-State changes commit only when results for the whole batch, including all CDC chunks, enter the queue successfully. Failed batches retain no partial changes. Failed timer enqueue retains the window and reports a Worker error until retry succeeds. Queued output uses ordinary durable delivery retries, survives restart and is not aggregated again. In-memory cache, context and aggregates are excluded from backups and lost on restart. Accepted but unprocessed inputs resume with fresh state, so results can differ from an uninterrupted run.
+State changes commit only when results for the whole batch, including all CDC chunks, enter the queue successfully. Failed batches retain no partial changes. Failed timer enqueue retains the window and reports a Worker error until retry succeeds. Queued output uses ordinary durable delivery retries, survives restart and is not aggregated again. A complete Worker backup includes persisted context and aggregate windows.
 
-Worker drain and flow deletion wait for in-flight processing and final aggregate delivery. If the final window cannot be queued, an empty durable queue does not permit drain confirmation or deletion; the window is retained for retry. Process exit still clears in-memory state and does not replace online draining before shutdown.
+Worker drain and flow deletion wait for in-flight processing and final aggregate delivery. If the final window cannot be queued, an empty durable queue does not permit drain confirmation or deletion; the window is retained for retry.
 
 Each admitted SQL CDC input is decoded in bounded chunks and atomically replaced only after that input succeeds. A PostgreSQL/MySQL transaction above 32 MiB consists of multiple admitted inputs; their Pipeline commits are independent and their shared transfer receipt waits for every input.
 
-State scopes for different flows, published revisions or categories can proceed while another scope commits to disk. Each scope retains ordered processing and publishes candidate state only after queue commit succeeds. Concurrent growth reserves the shared Worker budget first and releases the reservation on failure. Limits remain 8 MiB per scope and 64 MiB per Worker; state is volatile and requires explicit online draining before shutdown.
+State scopes for different flows, published revisions or categories can proceed while another scope commits to disk. Each scope retains ordered processing and publishes candidate state only after queue commit succeeds. Concurrent growth reserves the shared Worker budget first and releases the reservation on failure. Limits remain 8 MiB per scope and 64 MiB per Worker.
 
 
 ## Admission, retries and resource boundaries
@@ -129,10 +129,7 @@ Each context-window group expires after one hour without input, independently of
 Pipeline debug, connection diagnostics, save and publish use the current source configuration, including an open advanced JSON edit. Invalid advanced JSON blocks debug instead of falling back to the previous configuration.
 
 
-Ordinary Pipeline output and timer/final aggregation windows are prepared independently within each destination’s byte and batch quotas. An oversized branch or trimmed output prefix cannot fail another channel that has room. A single oversized branch does not clear existing backlog. Retained outputs, capacity-discard counters, input completion and cursor receipts commit in one WAL transaction. In-flight data remains protected. A quota change during preparation requires a fresh plan; a failed write retains the input or window without advancing counters or cursors.
+Pipeline outputs and timer or final windows are prepared within each destination’s quota. If a branch cannot fit, the entire input or window waits for capacity. Outputs, input removal and cursor receipts commit in one WAL transaction. Increase the quota to retry oversized legacy inputs. Quota changes during preparation and write failures retain unfinished data.
 
-Legacy inputs without installed capacity reservations still use the legacy total output-preparation budget. Exceeding it terminates the input with `pipeline/output_limit`, durably records a processing failure and completes its receipt in order; it does not retry indefinitely as a storage failure. With installed isolation, oversized branches continue to be discarded only in their own channel. A quota change during preparation retains the input or window for fresh preparation and logs at debug level. Actual storage failures still retain data and report an error.
-
-For a channel that is not draining after a quota reduction, trimming an output prefix also evicts older, non-in-flight backlog in FIFO order. Timer/final windows follow existing backlog, so all earlier evictable entries in that channel are terminated, even if the retained window suffix and some old entries could still fit. This preserves the newest FIFO suffix. A single oversized branch does not advance this boundary or clear old backlog. In-flight branches remain protected; when they occupy the quota, only new branches in that channel are discarded, without blocking other destinations that have room.
 
 Pipeline preview and publish errors retain line and column. Recognized unknown functions, invalid argument counts and incompatible types also return a safe reason (`pipeline_compile_error_reason` with nested cause codes). Other compilation errors retain `pipeline_compile_error`; those without a position use `pipeline_compile_failed`. Execution failures use `pipeline_runtime_error`, or `pipeline_runtime_failed` without a position. Positions are in `params[0]` and `params[1]`, and reasons in `causes`. The workbench translates each level; plain-text clients receive safe explanations too. Script literals, input values and raw third-party errors are not exposed.

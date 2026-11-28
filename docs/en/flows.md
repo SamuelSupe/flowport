@@ -80,31 +80,15 @@ Removed Workers retain historical receive, delivery and target counters consiste
 Current failure handling and migration: [FlowPort](https://flowport.pages.dev/en/docs/delivery/).
 
 
-From 0.1.19, a send that began before its branch was evicted by FIFO still records its eventual failure or confirmed success and updates destination health durably. It never restores the payload, reverses eviction counters or completes the receipt twice. The same branch can count as both FIFO-evicted and confirmed delivered; these counters cannot be subtracted to derive unique inputs. A late success on the effective connection can clear that target alert. Obsolete publication results cannot change current target health, and a late failure cannot recreate an alert for a removed target without backlog.
-
-
-## 0.1.21 · Historical behavior from earlier releases
-
-Republish referring flows and wait for Worker installation. Backlog for the same destination ID retains its processed result and uses the new connection on subsequent retries. Old in-flight requests cannot be recalled; recovery may produce duplicates.
-
-Compares saved destination settings; unsaved edits are excluded. Renaming does not require publication. Workers with the current connection installed use it on subsequent retries; old in-flight requests cannot be recalled.
-
-Recent evictions cover the current and previous four minute buckets and survive restarts. Queue times use original receipt times. Offline nodes show the last sample, which cannot predict current retention.
-
-Evictions count local inputs or destination branches and cannot be converted into a unique-input loss rate. Destination copies and batch limits shorten retention. Logical quota does not reserve physical disk space.
-
-Previews the current draft and saved destination signal filters for up to 100 output points. Does not connect or verify write permissions. Unmatched points use defaults; signal filtering does not fall through to another rule.
-
-
-## 0.1.24 resource and history limits
+## Version retention
 
 History keeps the latest 100 versions per flow within a shared 64 MiB encrypted-snapshot budget. Oldest unreferenced history is collected. Active, normal/legacy queue, in-flight delivery and manager-approved/Worker-reported versions remain protected and can exceed the history count. New publication fails if protected snapshots fill the budget; existing intake/queues continue, and pre-upgrade excess references remain. Deleting a drained flow releases full snapshots while retaining its reserved identity. Previously assigned remote Workers collect retired configurations only after both local normal and legacy queues drain; offline Workers apply the notice after reconnecting. History/restore cover retained versions only. Checkpoints and normal log reclamation release physical space later. Legacy failed payloads are never silently deleted.
 
-The current release uses control protocol v8 and checkpoint format 3, and reads formats 1/2. Stop services and back up every node’s complete data directory, master.key, Lookup resources and environment before coordinating the manager and all Worker upgrades. Downgrade requires the complete pre-upgrade backup and reconciliation of newly accepted data; never open or overwrite an upgraded directory with an old binary.
+The current release uses control protocol v9 and checkpoint format 3, and reads formats 1/2. Stop services and back up every node’s complete data directory, master.key, Lookup resources and environment before coordinating the manager and all Worker upgrades. Downgrade requires the complete pre-upgrade backup and reconciliation of newly accepted data; never open or overwrite an upgraded directory with an old binary.
 
 ## Scenario templates and single-flow import/export
 
-Choose Start from scratch, Scenario templates or Import configuration from New flow. Templates cover HTTP log forwarding, log-level routing, 60-second deduplication, error context and window metrics. Each supplies an HTTP JSON source, a script and sample data; the source can be changed. Enter credentials, select destinations and Workers, test under Pipeline → Sample debugging, then save and publish. Metric templates require a destination that supports metric. Cache and window state uses bounded memory isolated by Worker, publication and input type, and clears on restart.
+Choose Start from scratch, Scenario templates or Import configuration from New flow. Templates cover HTTP log forwarding, log-level routing, 60-second deduplication, error context and window metrics. Each supplies an HTTP JSON source, a script and sample data; the source can be changed. Enter credentials, select destinations and Workers, test under Pipeline → Sample debugging, then save and publish. Metric templates require a destination that supports metric. State is bounded and isolated by Worker, flow publication and input category. Context and aggregation windows recover from the local Worker WAL. Short-term deduplication caches start empty after restart, and state does not transfer to another Worker.
 
 From the flow list, choose Export configuration and select Saved draft or Latest published configuration to download JSON. Unsaved edits are excluded. The file uses `format: "flowport.flow"`, `version: 1` and includes source settings, per-type Pipelines, default and routing destination references, Lookup bindings, queue capacity and ACK policy. It excludes shared destination connections, Lookup contents and synchronization credentials, Worker placement, queues, collection cursors, publication history and memory state. It is reusable configuration, not a complete backup.
 

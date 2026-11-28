@@ -1,6 +1,6 @@
 # Lookup enrichment
 
-[FlowPorts 0.5.3](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.5.16](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
 
 Lookup resources provide managed, synchronized, versioned local enrichment. The manager fetches a complete snapshot; Workers download validated immutable files without source credentials. Event processing never calls external services. No extra database or scheduler is required.
 
@@ -183,7 +183,7 @@ Current, pinned, queued, in-flight and Worker-granted versions are protected. Ke
 
 Metadata uses read permission; content, test queries and mutations require write. Credentials return as `********`; audits exclude full tables and secrets. Binary upload has separate streaming limits; ordinary management requests remain 2 MiB. MCP manages resources, synchronization, test queries and status; upload/download uses REST.
 
-Encrypted resource files live separately under `native/lookups/`; configuration and queues store references. Control protocol is **v6**, checkpoint format **3**. Upgrade manager and all Workers together. Old binaries reject the new format. Stop nodes and back up every complete data directory with `master.key` and resource files. Downgrade requires a complete pre-upgrade backup, not only an older binary.
+Encrypted resource files live separately under `native/lookups/`; configuration and queues store references. Control protocol is **v9**, checkpoint format **3**. Upgrade manager and all Workers together. Old binaries reject the new format. Stop nodes and back up every complete data directory with `master.key` and resource files. Downgrade requires a complete pre-upgrade backup, not only an older binary.
 
 
 Lookup automatic synchronization is audited with actor `system`. Worker status includes the selected automatic version and installed versions for fixed bindings and queued data. Mapping serialization is bounded by the existing 32 MiB batch output limit; large mappings may fail before allocating output.
