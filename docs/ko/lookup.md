@@ -1,6 +1,6 @@
 # Lookup 데이터 보강
 
-[FlowPorts 0.5.17](../../README.ko.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ko/docs/)
+[FlowPorts 0.5.18](../../README.ko.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ko/docs/)
 
 Lookup은 관리, 동기화, 버전 관리가 가능한 로컬 조회 리소스입니다. 관리 노드가 전체 스냅샷을 받아 검증하고 Worker는 불변 파일을 다운로드합니다. 외부 소스 자격 증명은 관리 노드에만 저장합니다. 이벤트 처리 중 외부 서비스에 접속하지 않으며 별도 데이터베이스나 스케줄러 없이 단일 바이너리를 유지합니다.
 

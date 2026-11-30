@@ -6,11 +6,11 @@
 
 把日志、指标、链路与事件接入 **Source → Pipeline → Destinations**，在来源与观测、分析系统之间完成处理和转发。
 
-**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-5-17)**
+**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-5-18)**
 
-## 0.5.17 更新
+## 0.5.18 更新
 
-- Linux amd64 和 arm64 安装包内嵌更新后的五语言帮助，覆盖初始化、投递重试、背压和 Pipeline 恢复。
+- StatsD TCP 来源配置和输入字节配额不变时，发布保留现有连接。本版还改进 MySQL CDC、Iceberg 重试和投递恢复。
 - 升级前核对未完成的 CDC 初始快照并备份各节点，再协调升级 Manager 和全部 Worker。
 
 ## 从来源到送达，一条完整路径

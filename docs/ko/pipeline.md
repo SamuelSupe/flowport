@@ -1,6 +1,6 @@
 # Pipeline 사용
 
-[FlowPorts 0.5.17](../../README.ko.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ko/docs/)
+[FlowPorts 0.5.18](../../README.ko.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ko/docs/)
 
 GuanceCloud Platypus Go 실행기를 사용하며 Vector VRL이 아닙니다. 소스, 캔버스, 바로가기 보기는 동일한 유형별 스크립트를 편집하며 .ppl 입출력을 지원합니다. 리소스 로딩 실패는 초안을 유지한 채 재시도합니다. 작업 영역은 최소 600px, 전체는 720px 이상이고 높은 창에서는 뷰포트 80%까지 확장하며 각 패널은 독립 스크롤합니다.
 

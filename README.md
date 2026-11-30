@@ -6,11 +6,11 @@
 
 Collect, process and route logs, metrics, traces and events through **Source → Pipeline → Destinations**.
 
-**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-5-17)**
+**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-5-18)**
 
-## New in 0.5.17
+## New in 0.5.18
 
-- The Linux amd64 and arm64 packages bundle refreshed help in five languages, including setup, delivery retries, backpressure and Pipeline recovery.
+- Publishing with the same StatsD TCP settings and input byte quota preserves connections. This release also improves MySQL CDC, Iceberg retries and delivery recovery.
 - Before upgrading, reconcile unfinished CDC snapshots and back up each node. Upgrade the Manager and all Workers together.
 
 ## One path, from source to delivery

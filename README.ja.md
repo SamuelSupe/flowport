@@ -6,11 +6,11 @@
 
 ログ、メトリクス、トレース、イベントを **Source → Pipeline → Destinations** で処理し、観測・分析システムへ転送します。
 
-**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-5-17)**
+**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-5-18)**
 
-## 0.5.17 の更新
+## 0.5.18 の更新
 
-- Linux amd64 と arm64 のパッケージに、初期設定、配信の再試行、バックプレッシャー、Pipeline の復旧を説明する 5 言語の最新ヘルプを収録しました。
+- StatsD TCP の設定と入力バイト割り当てが同じ場合、公開時に既存の接続を維持します。MySQL CDC、Iceberg の再試行、配信の復旧も改善しました。
 - アップグレード前に未完了の CDC スナップショットを照合し、各ノードをバックアップしてから Manager とすべての Worker をまとめて更新してください。
 
 ## ソースから配信まで、ひとつの経路

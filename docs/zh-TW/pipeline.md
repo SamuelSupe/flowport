@@ -1,6 +1,6 @@
 # Pipeline 使用
 
-[FlowPorts 0.5.17](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
+[FlowPorts 0.5.18](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
 
 使用 GuanceCloud Platypus Go 執行器，語法不是 Vector VRL。源碼、畫布、快捷指令編輯同一型別腳本，可匯入/匯出 .ppl。資源載入失敗可保留草稿重試。工作區至少 600px、總高至少 720px，高視窗延展至視口 80%，面板獨立捲動。
 

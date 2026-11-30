@@ -1,6 +1,6 @@
 # Lookup 資料擴充
 
-[FlowPorts 0.5.17](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
+[FlowPorts 0.5.18](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
 
 Lookup 提供可管理、可同步、可版本化的本機查詢。管理端取得完整快照並驗證，Worker 下載不可變檔案，不保存外部來源憑證；事件處理時不連接遠端服務。維持單一執行檔，不新增資料庫或排程服務。
 

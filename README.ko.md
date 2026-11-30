@@ -6,11 +6,11 @@
 
 로그, 메트릭, 트레이스와 이벤트를 **Source → Pipeline → Destinations**로 처리하여 관측 및 분석 시스템에 전달합니다.
 
-**[공식 사이트](https://flowport.pages.dev/ko/) · [시작하기](https://flowport.pages.dev/ko/docs/) · [Linux 다운로드](https://flowport.pages.dev/ko/downloads/) · [릴리스 노트](https://flowport.pages.dev/ko/changelog/#v0-5-17)**
+**[공식 사이트](https://flowport.pages.dev/ko/) · [시작하기](https://flowport.pages.dev/ko/docs/) · [Linux 다운로드](https://flowport.pages.dev/ko/downloads/) · [릴리스 노트](https://flowport.pages.dev/ko/changelog/#v0-5-18)**
 
-## 0.5.17 업데이트
+## 0.5.18 업데이트
 
-- Linux amd64 및 arm64 설치 패키지에 초기화, 전송 재시도, 백프레셔 및 Pipeline 복구를 다루는 5개 언어의 최신 도움말을 포함했습니다.
+- StatsD TCP 설정과 입력 바이트 할당량이 같으면 게시 시 기존 연결을 유지합니다. MySQL CDC, Iceberg 재시도, 전송 복구도 개선했습니다。
 - 업그레이드하기 전에 미완료 CDC 스냅샷을 확인하고 각 노드를 백업한 뒤 Manager와 모든 Worker를 함께 업그레이드하세요.
 
 ## 소스에서 전달까지 하나의 경로

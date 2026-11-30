@@ -6,11 +6,11 @@
 
 將日誌、指標、追蹤與事件接入 **Source → Pipeline → Destinations**，在來源與觀測、分析系統之間完成處理和轉送。
 
-**[官網](https://flowport.pages.dev/zh-TW/) · [快速開始](https://flowport.pages.dev/zh-TW/docs/) · [Linux 下載](https://flowport.pages.dev/zh-TW/downloads/) · [版本說明](https://flowport.pages.dev/zh-TW/changelog/#v0-5-17)**
+**[官網](https://flowport.pages.dev/zh-TW/) · [快速開始](https://flowport.pages.dev/zh-TW/docs/) · [Linux 下載](https://flowport.pages.dev/zh-TW/downloads/) · [版本說明](https://flowport.pages.dev/zh-TW/changelog/#v0-5-18)**
 
-## 0.5.17 更新
+## 0.5.18 更新
 
-- Linux amd64 和 arm64 安裝包內嵌更新後的五語言說明，涵蓋初始化、投遞重試、背壓和 Pipeline 恢復。
+- StatsD TCP 來源設定與輸入位元組配額不變時，發布會保留現有連線。本版也改善 MySQL CDC、Iceberg 重試與投遞復原。
 - 升級前核對未完成的 CDC 初始快照並備份各節點，再協調升級 Manager 和所有 Worker。
 
 ## 從來源到送達，一條完整路徑
