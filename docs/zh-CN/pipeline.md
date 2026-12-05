@@ -1,6 +1,6 @@
 # Pipeline 使用
 
-[FlowPorts 0.5.18](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
+[FlowPorts 0.6.0](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
 
 FlowPort · 流港 使用 GuanceCloud Platypus 的 Go 执行器处理 Point，语法不是 Vector VRL。编辑器提供源码、画布和快捷指令视图，可导入/导出 `.ppl` 文件；不同数据类型使用各自的脚本。
 

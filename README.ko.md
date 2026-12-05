@@ -6,11 +6,12 @@
 
 로그, 메트릭, 트레이스와 이벤트를 **Source → Pipeline → Destinations**로 처리하여 관측 및 분석 시스템에 전달합니다.
 
-**[공식 사이트](https://flowport.pages.dev/ko/) · [시작하기](https://flowport.pages.dev/ko/docs/) · [Linux 다운로드](https://flowport.pages.dev/ko/downloads/) · [릴리스 노트](https://flowport.pages.dev/ko/changelog/#v0-5-18)**
+**[공식 사이트](https://flowport.pages.dev/ko/) · [시작하기](https://flowport.pages.dev/ko/docs/) · [Linux 다운로드](https://flowport.pages.dev/ko/downloads/) · [릴리스 노트](https://flowport.pages.dev/ko/changelog/#v0-6-0)**
 
-## 0.5.18 업데이트
+## 0.6.0 업데이트
 
-- StatsD TCP 설정과 입력 바이트 할당량이 같으면 게시 시 기존 연결을 유지합니다. MySQL CDC, Iceberg 재시도, 전송 복구도 개선했습니다。
+- Worker가 중지될 때 Kafka 소비자가 그룹에서 나갈 수 있습니다. 인계 Worker는 커밋된 오프셋부터 읽으며, 큐가 가득 차 처음 거부된 레코드도 가져옵니다.
+- 수집 검증, 영구 큐 및 전송 확인을 개선했습니다. 흐름을 가져올 때 대상 큐 할당량과 빠른 재시도 횟수는 대상 매핑을 따릅니다.
 - 업그레이드하기 전에 미완료 CDC 스냅샷을 확인하고 각 노드를 백업한 뒤 Manager와 모든 Worker를 함께 업그레이드하세요.
 
 ## 소스에서 전달까지 하나의 경로
@@ -46,7 +47,7 @@
 
 ### 업그레이드 전
 
-0.5.13는 제어 프로토콜 v9와 체크포인트 형식 3을 사용합니다. 수집을 중지하고 각 노드의 데이터, master.key, Lookup 리소스와 환경 설정을 백업한 뒤 관리자와 모든 Worker를 함께 업데이트하세요. 롤백하려면 업데이트 전 백업을 복원하세요.
+0.6.0은 제어 프로토콜 v9와 체크포인트 형식 3을 사용합니다. 수집을 중지하고 각 노드의 데이터, master.key, Lookup 리소스와 환경 설정을 백업한 뒤 관리자와 모든 Worker를 함께 업데이트하세요. 롤백하려면 업데이트 전 백업을 복원하세요.
 
 ## 질문과 피드백
 

@@ -1,6 +1,6 @@
 # Lookup enrichment
 
-[FlowPorts 0.5.18](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.6.0](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
 
 Lookup resources provide managed, synchronized, versioned local enrichment. The manager fetches a complete snapshot; Workers download validated immutable files without source credentials. Event processing never calls external services. No extra database or scheduler is required.
 

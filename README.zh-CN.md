@@ -6,11 +6,12 @@
 
 把日志、指标、链路与事件接入 **Source → Pipeline → Destinations**，在来源与观测、分析系统之间完成处理和转发。
 
-**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-5-18)**
+**[官网](https://flowport.pages.dev/) · [快速开始](https://flowport.pages.dev/docs/) · [Linux 下载](https://flowport.pages.dev/downloads/) · [版本说明](https://flowport.pages.dev/changelog/#v0-6-0)**
 
-## 0.5.18 更新
+## 0.6.0 更新
 
-- StatsD TCP 来源配置和输入字节配额不变时，发布保留现有连接。本版还改进 MySQL CDC、Iceberg 重试和投递恢复。
+- Worker 停止 Kafka 采集时可退出消费组。接管 Worker 从已提交位点继续读取，包括队列满时拒收的首条记录。
+- 本版本改进接入校验、持久队列和投递回执。导入数据流时，队列容量和快速重试次数随目的端映射迁移。
 - 升级前核对未完成的 CDC 初始快照并备份各节点，再协调升级 Manager 和全部 Worker。
 
 ## 从来源到送达，一条完整路径
@@ -46,7 +47,7 @@
 
 ### 升级前
 
-0.5.13 使用控制协议 v9、检查点格式 3。升级前停止接入并备份各节点的数据、master.key、Lookup 和环境配置，再协调升级管理端与全部 Worker。回退时恢复升级前的备份。
+0.6.0 使用控制协议 v9、检查点格式 3。升级前停止接入并备份各节点的数据、master.key、Lookup 和环境配置，再协调升级管理端与全部 Worker。回退时恢复升级前的备份。
 
 ## 问题与反馈
 

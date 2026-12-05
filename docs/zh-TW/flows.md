@@ -1,6 +1,6 @@
 # 資料流設定與發布
 
-[FlowPorts 0.5.18](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
+[FlowPorts 0.6.0](../../README.zh-TW.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/zh-TW/docs/)
 
 未完成草稿可暫缺來源、目標或目標配額；已填配額仍須為正數且合計不超預算。儲存不啟動採集或改變執行版本。發布須補齊目標及全部配額。自動配額在發布時固化，新增目標不會自動重分配手工配額。
 
@@ -97,6 +97,8 @@ Token、密碼、headers、URL、連線字串和私鑰等敏感連線欄位會�
 3. 將每個預設／分流目標與 Lookup 引用明確映射到本地資源後繼續。同名或同 ID 不會自動綁定，也不建立或覆寫共用資源。
 4. 檢查名稱、連線、認證、Worker、佇列容量與規則。Lookup 自動更新策略與固定版本保持不變；固定版本須存在於所選資源且相容，可在 Pipeline Lookup 面板確認或調整。
 5. 測試樣本，儲存新草稿，再明確發佈。選檔或進入編輯器不會儲存、啟動接入或修改原流。新流使用新 ID 並重設發佈和執行狀態，不繼承採集進度；消費類 Source 須重新核對起始位置。
+
+目標佇列的位元組與批次容量、快速重試次數隨目標對應移轉。多個原目標對應到同一個本機目標時，分別加總位元組與批次容量，並採用最高的快速重試次數。
 
 REST：`GET /api/v1/flows/{id}/export?configuration=draft|published` 回傳脫敏設定包，預設 draft；`POST /api/v1/flows/import-preview` 接收整個包並回傳正規化設定及完整依賴清單，不寫入儲存。映射依賴並指定新 Flow ID 後，使用現有草稿 PUT 與發佈 POST。沿用認證及 2 MiB 管理請求限制；匯出需要 read、匯入預檢需要 write，儲存和發佈沿用稽核。MCP 工具為 `exportFlow`、`previewFlowImport`。場景範本在 UI 提供，腳本語義見 [Pipeline 使用](pipeline.md)。
 

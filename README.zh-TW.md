@@ -6,11 +6,12 @@
 
 將日誌、指標、追蹤與事件接入 **Source → Pipeline → Destinations**，在來源與觀測、分析系統之間完成處理和轉送。
 
-**[官網](https://flowport.pages.dev/zh-TW/) · [快速開始](https://flowport.pages.dev/zh-TW/docs/) · [Linux 下載](https://flowport.pages.dev/zh-TW/downloads/) · [版本說明](https://flowport.pages.dev/zh-TW/changelog/#v0-5-18)**
+**[官網](https://flowport.pages.dev/zh-TW/) · [快速開始](https://flowport.pages.dev/zh-TW/docs/) · [Linux 下載](https://flowport.pages.dev/zh-TW/downloads/) · [版本說明](https://flowport.pages.dev/zh-TW/changelog/#v0-6-0)**
 
-## 0.5.18 更新
+## 0.6.0 更新
 
-- StatsD TCP 來源設定與輸入位元組配額不變時，發布會保留現有連線。本版也改善 MySQL CDC、Iceberg 重試與投遞復原。
+- Worker 停止 Kafka 採集時可退出消費群組。接管 Worker 從已提交的位點接續讀取，包括佇列已滿時拒收的第一筆記錄。
+- 本版本改善接入驗證、持久化佇列與投遞回執。匯入資料流時，佇列容量和快速重試次數隨傳送目標對應移轉。
 - 升級前核對未完成的 CDC 初始快照並備份各節點，再協調升級 Manager 和所有 Worker。
 
 ## 從來源到送達，一條完整路徑
@@ -46,7 +47,7 @@
 
 ### 升級前
 
-0.5.13 使用控制協定 v9、檢查點格式 3。升級前停止接入，備份各節點的資料、master.key、Lookup 和環境設定，再協調升級管理端與所有 Worker。回復舊版時還原升級前的備份。
+0.6.0 使用控制協定 v9、檢查點格式 3。升級前停止接入，備份各節點的資料、master.key、Lookup 和環境設定，再協調升級管理端與所有 Worker。回復舊版時還原升級前的備份。
 
 ## 問題與回饋
 

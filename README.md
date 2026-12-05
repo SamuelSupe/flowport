@@ -6,11 +6,12 @@
 
 Collect, process and route logs, metrics, traces and events through **Source → Pipeline → Destinations**.
 
-**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-5-18)**
+**[Website](https://flowport.pages.dev/en/) · [Get started](https://flowport.pages.dev/en/docs/) · [Linux downloads](https://flowport.pages.dev/en/downloads/) · [Release notes](https://flowport.pages.dev/en/changelog/#v0-6-0)**
 
-## New in 0.5.18
+## New in 0.6.0
 
-- Publishing with the same StatsD TCP settings and input byte quota preserves connections. This release also improves MySQL CDC, Iceberg retries and delivery recovery.
+- Kafka consumers can leave the group when a Worker stops. The replacement Worker resumes from the committed offset, including the first record refused by a full queue.
+- This release improves intake validation, durable queues and delivery receipts. Imported dataflows carry destination quotas and fast-retry counts into the local destination mapping.
 - Before upgrading, reconcile unfinished CDC snapshots and back up each node. Upgrade the Manager and all Workers together.
 
 ## One path, from source to delivery
@@ -46,7 +47,7 @@ Collect, process and route logs, metrics, traces and events through **Source →
 
 ### Before upgrading
 
-0.5.13 uses control protocol v9 and checkpoint format 3. Stop intake and back up each node’s data, master.key, Lookup resources and environment configuration before upgrading the manager and all Workers together. To roll back, restore the pre-upgrade backup.
+0.6.0 uses control protocol v9 and checkpoint format 3. Stop intake and back up each node’s data, master.key, Lookup resources and environment configuration before upgrading the manager and all Workers together. To roll back, restore the pre-upgrade backup.
 
 ## Questions and feedback
 

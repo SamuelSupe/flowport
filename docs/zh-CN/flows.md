@@ -1,6 +1,6 @@
 # 数据流配置与发布
 
-[FlowPorts 0.5.18](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
+[FlowPorts 0.6.0](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
 
 > 目的端首次发送后默认快速重试 5 次。快速重试耗尽后保留未确认数据，通道至少等待 60 秒，再试投一批。 新数据流默认每 Worker 256 MiB 和 500 个内部批次，分配给输入和各目的端。输出区满时保留原输入，输入区满时拒收新数据。
 
@@ -124,6 +124,8 @@ Destination 的 `signals` 可过滤输出类型。它不会把数据转交下一
 3. 为每个默认／分流目标与 Lookup 引用显式选择本地资源；所有引用完成映射后进入配置。不会按同名或同 ID 自动绑定，也不会创建或覆盖共享资源。
 4. 检查名称、来源连接、认证、运行位置、队列容量及规则。Lookup 的自动更新策略和固定版本原样保留；固定版本必须在所选资源中存在且兼容，可在 Pipeline 的 Lookup 面板确认或调整。
 5. 运行样本，保存为新草稿，再显式发布。仅选择文件或进入配置不会保存、启动接入或修改原流。新流使用新 ID，重置发布版本和运行状态，不继承采集进度，消费类 Source 的起始位置须重新核对。
+
+目标队列的字节与批次容量、快速重试次数随目标映射迁移。多个原目标映射到同一个本地目标时，分别累加字节与批次容量，采用最高的快速重试次数。
 
 REST：`GET /api/v1/flows/{id}/export?configuration=draft|published` 返回脱敏配置包，默认 draft；`POST /api/v1/flows/import-preview` 以整个包为请求体，返回规范化配置及完整依赖清单，不写入存储。完成依赖映射后，为 Flow 指定新 ID，通过现有 PUT 草稿和 POST 发布接口生效。两者均沿用认证和 2 MiB 普通管理请求限制；导出需要 read，导入预检需要 write，保存和发布沿用审计。MCP 对应 `exportFlow`、`previewFlowImport`；场景模板位于 UI，脚本语义见 [Pipeline 使用](pipeline.md)。
 

@@ -6,11 +6,12 @@
 
 ログ、メトリクス、トレース、イベントを **Source → Pipeline → Destinations** で処理し、観測・分析システムへ転送します。
 
-**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-5-18)**
+**[公式サイト](https://flowport.pages.dev/ja/) · [はじめに](https://flowport.pages.dev/ja/docs/) · [Linux ダウンロード](https://flowport.pages.dev/ja/downloads/) · [リリースノート](https://flowport.pages.dev/ja/changelog/#v0-6-0)**
 
-## 0.5.18 の更新
+## 0.6.0 の更新
 
-- StatsD TCP の設定と入力バイト割り当てが同じ場合、公開時に既存の接続を維持します。MySQL CDC、Iceberg の再試行、配信の復旧も改善しました。
+- Worker の停止時に Kafka コンシューマーがグループから離脱できます。引き継ぐ Worker はコミット済みのオフセットから再開し、キューが満杯で拒否された最初のレコードも受け取ります。
+- 取り込み検証、永続キュー、配信確認を改善しました。フローのインポートでは、送信先キューの上限と高速再試行回数が送信先のマッピングに従います。
 - アップグレード前に未完了の CDC スナップショットを照合し、各ノードをバックアップしてから Manager とすべての Worker をまとめて更新してください。
 
 ## ソースから配信まで、ひとつの経路
@@ -46,7 +47,7 @@
 
 ### 更新する前に
 
-0.5.13 は制御プロトコル v9、チェックポイント形式 3 を使用します。取り込みを停止し、各ノードのデータ、master.key、Lookup リソースと環境設定をバックアップしてから、管理サーバーと全 Worker をまとめて更新してください。ロールバック時は更新前のバックアップを復元してください。
+0.6.0 は制御プロトコル v9、チェックポイント形式 3 を使用します。取り込みを停止し、各ノードのデータ、master.key、Lookup リソースと環境設定をバックアップしてから、管理サーバーと全 Worker をまとめて更新してください。ロールバック時は更新前のバックアップを復元してください。
 
 ## 質問とフィードバック
 

@@ -1,6 +1,6 @@
 # Lookup データ補完
 
-[FlowPorts 0.5.18](../../README.ja.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ja/docs/)
+[FlowPorts 0.6.0](../../README.ja.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/ja/docs/)
 
 Lookup は管理・同期・バージョン管理ができるローカル照会リソースです。管理ノードが完全なスナップショットを取得して検証し、Worker は不変ファイルをダウンロードします。外部接続の資格情報は管理ノードだけが保持します。イベント処理時に外部サービスへ照会せず、追加のデータベースやスケジューラーも不要です。
 

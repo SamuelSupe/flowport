@@ -1,6 +1,6 @@
 # Lookup 数据富化
 
-[FlowPorts 0.5.18](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
+[FlowPorts 0.6.0](../../README.zh-CN.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/docs/)
 
 Lookup 是可管理、可同步、可版本化的本地查询资源。管理端获取完整快照并验证，Worker 下载已验证的不可变文件；处理事件时不连接外部数据源。数据源凭证仅保存在管理端，所有节点仍使用单二进制部署。
 

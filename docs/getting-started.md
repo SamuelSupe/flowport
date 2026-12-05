@@ -1,15 +1,15 @@
 # 第一条数据，从接入到送达
 
-[FlowPorts 0.5.18](../README.zh-CN.md) · [完整安装指南](https://flowport.pages.dev/docs/) · [English](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.6.0](../README.zh-CN.md) · [完整安装指南](https://flowport.pages.dev/docs/) · [English](https://flowport.pages.dev/en/docs/)
 
 ## 1. 安装与初始化
 
-在[官网下载页](https://flowport.pages.dev/downloads/)选择 amd64 或 arm64 的 deb、rpm、tar.gz 安装包，将同版本 SHA256SUMS 放在同一目录并校验。安装及运行无需 Node.js、npm 或 Go 编译器。
+在[官网下载页](https://flowport.pages.dev/downloads/)选择 amd64 或 arm64 的 deb、rpm、tar.gz 安装包，将同版本 [SHA256SUMS](https://flowport.pages.dev/releases/0.6.0/SHA256SUMS) 放在同一目录并校验。安装及运行无需 Node.js、npm 或 Go 编译器。
 
 ```sh
 sha256sum --ignore-missing -c SHA256SUMS
 # Debian / Ubuntu；ARM64 将 amd64 改为 arm64
-sudo apt install ./flowport_0.5.18_linux_amd64.deb
+sudo apt install ./flowport_0.6.0_linux_amd64.deb
 sudo systemctl status flowport
 sudo cat /var/lib/flowport/manager/setup-token
 ```

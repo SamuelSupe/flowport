@@ -14,7 +14,7 @@ body:
     id: version
     attributes:
       label: Version and language / 版本与语言
-      placeholder: "0.5.3 / 简体中文"
+      placeholder: "0.6.0 / 简体中文"
   - type: textarea
     id: question
     attributes:

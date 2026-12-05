@@ -1,6 +1,6 @@
 # Dataflow configuration and publishing
 
-[FlowPorts 0.5.18](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
+[FlowPorts 0.6.0](../../README.md) · [Docs](../index.md) · [Website](https://flowport.pages.dev/en/docs/)
 
 Unfinished drafts may omit sources, destinations or destination allocations. Explicit quotas must remain positive and within the total budget. Saving does not start intake or change the running version. Publication requires complete targets and matching quotas. Implicit allocations are materialized at publication; adding a destination never silently redistributes manual quotas.
 
@@ -101,6 +101,8 @@ Import steps:
 3. Explicitly map every default/routing destination and Lookup reference to local resources before continuing. Matching names or IDs do not bind automatically; shared resources are never created or overwritten.
 4. Review the name, connection, authentication, Workers, queue capacity and rules. Lookup automatic-update policies and pinned versions are retained. A pinned version must exist in the selected resource and be compatible; inspect or change it in the Pipeline Lookup panel.
 5. Test samples, save a new draft, then publish explicitly. Selecting a file or opening the editor does not save, start intake or modify the original flow. The new flow receives a new ID with reset publication and runtime state. Collection progress is not inherited; check starting positions for consuming sources.
+
+Destination queue byte and batch quotas and fast-retry counts follow the mapping. If multiple original destinations map to one local destination, their byte and batch quotas are added and the highest fast-retry count is used.
 
 REST: `GET /api/v1/flows/{id}/export?configuration=draft|published` returns a sanitized package (draft by default). `POST /api/v1/flows/import-preview` accepts the whole package and returns normalized configuration with its complete dependency list without writing storage. Map dependencies, assign a new Flow ID, then use the existing draft PUT and publish POST endpoints. Existing authentication and the ordinary 2 MiB management request limit apply. Export requires read; import preview requires write. Saving and publishing retain existing audit behavior. MCP tools are `exportFlow` and `previewFlowImport`. Scenario templates are available in the UI; see [Pipeline usage](pipeline.md) for script semantics.
 
